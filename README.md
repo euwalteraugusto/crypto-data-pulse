@@ -1,5 +1,7 @@
 # 📊 Crypto Data Pulse — Pipeline de Dados e Dashboard Analítico
 
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-green.svg)](LICENSE)
+
 ## 📌 Visão Geral
 
 O **Crypto Data Pulse** é um projeto de engenharia de dados ponta a ponta que simula um fluxo real de mercado financeiro, desde a ingestão de dados públicos até a visualização analítica em dashboard interativo.
@@ -31,7 +33,7 @@ Este projeto resolve esse problema ao:
 
 ```
 
-crypt-data-pulse/
+crypto-data-pulse/
 │
 ├── analysis/
 │   ├── insights.py        # Geração de insights analíticos
@@ -48,8 +50,14 @@ crypt-data-pulse/
 │   ├── transform.py       # Processamento
 │   └── load.py            # Persistência
 │
+├── data_ingestion/
+│   └── coingecko_api.py   # Coleta via API CoinGecko
+│
+├── utils/
+│   └── logger.py
+│
 ├── main.py                # Orquestração do pipeline
-├── .env                   # Variáveis de ambiente
+├── .env.example           # Modelo das variáveis de ambiente
 └── README.md
 
 ```
@@ -127,6 +135,35 @@ O sistema gera automaticamente:
 
 ---
 
+## ▶️ Como executar
+
+**Pré-requisitos:** Python 3.11+ e um PostgreSQL acessível (local ou em nuvem).
+
+```bash
+git clone https://github.com/euwalteraugusto/crypto-data-pulse.git
+cd crypto-data-pulse
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scriptsctivate
+pip install -r requirements.txt
+```
+
+1. Copie `.env.example` para `.env` e preencha `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` e `DB_NAME` com os dados do seu banco.
+2. Rode o pipeline (coleta os últimos 365 dias do Bitcoin na CoinGecko, calcula as métricas e grava no PostgreSQL):
+
+```bash
+python main.py
+```
+
+3. Abra o dashboard:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+> A API pública da CoinGecko tem limite de requisições; se receber `Erro na API: 429`, aguarde alguns minutos e rode de novo.
+
+---
+
 ## 🚀 Possíveis Evoluções
 
 - Orquestração com Airflow
@@ -151,4 +188,3 @@ O sistema gera automaticamente:
 Este projeto foi desenvolvido com foco em aprendizado prático de engenharia de dados, simulação de pipeline real e construção de portfólio técnico para área de dados e software.
 
 ---
-```
