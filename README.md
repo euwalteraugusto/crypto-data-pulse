@@ -90,6 +90,10 @@ crypto-data-pulse/
 
 ## 📊 Dashboard
 
+<p align="center">
+  <img src="docs/dashboard.png" alt="Dashboard do Crypto Data Pulse com preço do Bitcoin, média móvel, volatilidade e insights automáticos" width="720">
+</p>
+
 O dashboard fornece uma visão analítica dos dados com:
 
 - Série temporal de preços

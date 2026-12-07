@@ -27,9 +27,9 @@ st.set_page_config(
 
 load_dotenv()
 
-engine = create_engine(
-    f"postgresql://postgres:{os.getenv('DB_PASSWORD')}@localhost:5433/crypto"
-)
+from database.connection import get_engine
+
+engine = get_engine()
 
 # =========================
 # CARREGAMENTO DE DADOS (CORRIGIDO)

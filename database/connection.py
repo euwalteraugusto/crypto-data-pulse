@@ -1,7 +1,6 @@
 import os
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from dotenv import load_dotenv
-from sqlalchemy.dialects.postgresql import insert
 
 load_dotenv()
 
@@ -16,20 +15,30 @@ def get_engine():
         f"postgresql://{user}:{password}@{host}:{port}/{db}"
     )
     
-def save_to_db(df, engine):
-    table = "bitcoin_market"
+COLUMNS = ["date", "price", "volume", "market_cap",
+           "daily_return", "rolling_mean_7", "volatility_7"]
 
-    for _, row in df.iterrows():
-        query = insert(table).values(
-            date=row["date"],
-            price=row["price"],
-            volume=row["volume"],
-            market_cap=row["market_cap"]
-        ).on_conflict_do_update(
-            index_elements=["date"],
-            set_={
-                "price": row["price"],
-                "volume": row["volume"],
-                "market_cap": row["market_cap"]
-            }
+
+def save_to_db(df, engine):
+    with engine.begin() as conn:
+        conn.execute(text("""
+            CREATE TABLE IF NOT EXISTS bitcoin_market (
+                date TIMESTAMP PRIMARY KEY,
+                price DOUBLE PRECISION,
+                volume DOUBLE PRECISION,
+                market_cap DOUBLE PRECISION,
+                daily_return DOUBLE PRECISION,
+                rolling_mean_7 DOUBLE PRECISION,
+                volatility_7 DOUBLE PRECISION
+            )
+        """))
+        records = df[COLUMNS].astype(object).where(df[COLUMNS].notna(), None).to_dict("records")
+        updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in COLUMNS[1:])
+        conn.execute(
+            text(f"""
+                INSERT INTO bitcoin_market ({", ".join(COLUMNS)})
+                VALUES ({", ".join(":" + c for c in COLUMNS)})
+                ON CONFLICT (date) DO UPDATE SET {updates}
+            """),
+            records,
         )
