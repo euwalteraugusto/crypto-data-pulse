@@ -143,7 +143,7 @@ O sistema gera automaticamente:
 git clone https://github.com/euwalteraugusto/crypto-data-pulse.git
 cd crypto-data-pulse
 python -m venv venv
-source venv/bin/activate        # Windows: venv\Scriptsctivate
+source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
